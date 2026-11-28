@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication Skills | InterviewPrep</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F6F2FC;
+            color: #302747;
+        }
+
+        nav {
+            background: #382078;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #D9C2FF;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1150px;
+            margin: 30px auto;
+        }
+
+        .banner {
+            background: linear-gradient(120deg, #A66BE9, #5728AE);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 28px;
+        }
+
+        .banner h1 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 750px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin: 30px 0 18px;
+            color: #382078;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            box-shadow: 0 4px 14px rgba(56, 32, 120, 0.07);
+            border: 1px solid #eee7f8;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 18px rgba(56, 32, 120, 0.13);
+        }
+
+        .card h3 {
+            color: #5728AE;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #655d70;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .card li {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #655d70;
+        }
+
+        .example-box {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            border-left: 5px solid #A66BE9;
+            box-shadow: 0 4px 14px rgba(56, 32, 120, 0.07);
+        }
+
+        .example-box h3 {
+            color: #5728AE;
+            margin-bottom: 14px;
+        }
+
+        .phrase {
+            background: #F6F2FC;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #514464;
+            line-height: 1.6;
+        }
+
+        .tip-box {
+            background: #EDE3FA;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 28px;
+        }
+
+        .tip-box h3 {
+            color: #5728AE;
+            margin-bottom: 10px;
+        }
+
+        .tip-box p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 11px 22px;
+            background: #5728AE;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .back-btn:hover {
+            background: #382078;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #766b85;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: 92%;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .banner {
+                padding: 25px;
+            }
+
+            .banner h1 {
+                font-size: 24px;
+            }
+
+            nav {
+                padding: 16px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">InterviewPrep</div>
+
+        <div class="nav-links">
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/performance/">Performance</a>
+            <a href="/logout/">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="banner">
+            <h1>Communication Skills</h1>
+            <p>
+                Good communication skills help you express your thoughts
+                clearly and confidently during interviews. Learn how to
+                improve your speaking, listening and presentation skills.
+            </p>
+        </div>
+
+        <h2 class="section-title">Types of Communication</h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <h3>01. Verbal Communication</h3>
+                <p>
+                    Verbal communication means sharing information
+                    through spoken words. It is important during
+                    interviews and group discussions.
+                </p>
+                <ul>
+                    <li>Speak clearly and politely.</li>
+                    <li>Use simple and correct sentences.</li>
+                    <li>Maintain a natural speaking speed.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>02. Non-Verbal Communication</h3>
+                <p>
+                    Non-verbal communication means expressing
+                    thoughts through body language, facial expressions
+                    and gestures.
+                </p>
+                <ul>
+                    <li>Maintain comfortable eye contact.</li>
+                    <li>Sit with a confident posture.</li>
+                    <li>Use natural facial expressions.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>03. Listening Skills</h3>
+                <p>
+                    Active listening helps you understand questions
+                    properly before giving an answer.
+                </p>
+                <ul>
+                    <li>Listen without interrupting.</li>
+                    <li>Pay attention to the speaker.</li>
+                    <li>Ask politely if something is unclear.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>04. Presentation Skills</h3>
+                <p>
+                    Presentation skills help you explain your ideas
+                    and knowledge in an organized manner.
+                </p>
+                <ul>
+                    <li>Organize your thoughts.</li>
+                    <li>Speak with confidence.</li>
+                    <li>Practice before presenting.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">English Speaking Tips</h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <h3>Practice Daily</h3>
+                <p>
+                    Speak in English for 10 to 15 minutes every day.
+                    Start with simple sentences about your daily routine.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Learn New Words</h3>
+                <p>
+                    Learn a few new English words every day and try
+                    to use them in your conversations.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Speak in Front of a Mirror</h3>
+                <p>
+                    Practice introducing yourself in front of a mirror.
+                    It helps improve confidence and speaking style.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Do Not Fear Mistakes</h3>
+                <p>
+                    Making mistakes is a normal part of learning.
+                    Keep practicing and improve gradually.
+                </p>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">Common Interview Phrases</h2>
+
+        <div class="example-box">
+
+            <h3>Useful English Sentences</h3>
+
+            <div class="phrase">
+                <strong>Introducing Yourself:</strong><br>
+                "Good morning. My name is ______. I have completed my
+                graduation in Computer Science."
+            </div>
+
+            <div class="phrase">
+                <strong>Asking to Repeat a Question:</strong><br>
+                "Could you please repeat the question?"
+            </div>
+
+            <div class="phrase">
+                <strong>When You Need Time to Think:</strong><br>
+                "Let me think for a moment."
+            </div>
+
+            <div class="phrase">
+                <strong>When You Do Not Know an Answer:</strong><br>
+                "I am not sure about the answer, but I would like to learn it."
+            </div>
+
+            <div class="phrase">
+                <strong>Ending the Interview:</strong><br>
+                "Thank you for giving me this opportunity."
+            </div>
+
+        </div>
+
+        <h2 class="section-title">How to Improve Communication?</h2>
+
+        <div class="card">
+            <ul>
+                <li>Read English newspapers, books or short articles.</li>
+                <li>Watch English videos with subtitles.</li>
+                <li>Practice conversations with friends.</li>
+                <li>Participate in group discussions.</li>
+                <li>Record your voice and listen to your speaking.</li>
+                <li>Practice answering common interview questions.</li>
+            </ul>
+        </div>
+
+        <div class="tip-box">
+            <h3>Remember!</h3>
+            <p>
+                Good communication does not mean speaking perfect English.
+                It means expressing your ideas clearly, listening carefully
+                and communicating with confidence. Practice every day
+                to improve your skills.
+            </p>
+        </div>
+
+        <a href="/dashboard/" class="back-btn">← Back to Dashboard</a>
+
+    </div>
+
+    <footer>
+        © 2026 InterviewPrep | Online Interview Preparation Website
+    </footer>
+
+</body>
+</html>

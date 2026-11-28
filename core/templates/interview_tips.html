@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Tips | InterviewPrep</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f2fc;
+            color: #30234d;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: white;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(65,42,100,0.06);
+        }
+
+        .logo {
+            color: #382078;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #51436c;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #7041b5;
+        }
+
+        .logout {
+            background: #7041a8;
+            color: white !important;
+            padding: 10px 17px;
+            border-radius: 7px;
+        }
+
+        /* Main Content */
+        .container {
+            width: 88%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        /* Welcome Banner */
+        .page-banner {
+            background: linear-gradient(110deg, #a66be9, #5728ae);
+            color: white;
+            padding: 35px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 7px 18px rgba(91,45,160,0.14);
+        }
+
+        .page-banner h1 {
+            font-size: 29px;
+            margin-bottom: 13px;
+        }
+
+        .page-banner p {
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        /* Section Heading */
+        .section-heading {
+            font-size: 23px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-heading::before {
+            content: "";
+            width: 7px;
+            height: 28px;
+            background: #783bd1;
+            border-radius: 5px;
+        }
+
+        /* Tips Cards */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .tip-card {
+            background: white;
+            border: 1px solid #eee7f8;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 13px rgba(65,42,100,0.06);
+            transition: 0.2s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(65,42,100,0.11);
+        }
+
+        .tip-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            background: #eee0ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .tip-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #4c2b7e;
+        }
+
+        .tip-card ul {
+            padding-left: 20px;
+            color: #716581;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* Common Mistakes */
+        .mistakes {
+            margin-top: 25px;
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            border: 1px solid #eee7f8;
+            box-shadow: 0 4px 13px rgba(65,42,100,0.05);
+        }
+
+        .mistakes h3 {
+            color: #4c2b7e;
+            margin-bottom: 15px;
+            font-size: 19px;
+        }
+
+        .mistakes ul {
+            padding-left: 22px;
+            color: #716581;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        /* Preparation Tip */
+        .bottom-tip {
+            background: #eee3ff;
+            border-left: 5px solid #873be0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bottom-tip .icon {
+            font-size: 32px;
+        }
+
+        .bottom-tip h3 {
+            margin-bottom: 6px;
+            font-size: 17px;
+        }
+
+        .bottom-tip p {
+            color: #594878;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #7041b5;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #512c8c;
+        }
+
+        footer {
+            text-align: center;
+            color: #82758f;
+            font-size: 13px;
+            padding: 28px 10px 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 750px) {
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .navbar {
+                padding: 16px 4%;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .page-banner {
+                padding: 25px;
+            }
+
+            .page-banner h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+
+        <div class="logo">
+            🎓 InterviewPrep
+        </div>
+
+        <div class="nav-links">
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/performance/">Performance</a>
+            <a href="/logout/" class="logout">Logout</a>
+        </div>
+
+    </nav>
+
+    <div class="container">
+
+        <!-- Page Banner -->
+        <section class="page-banner">
+            <h1>Interview Tips & Guidelines 💡</h1>
+
+            <p>
+                Prepare yourself for successful interviews.
+                Learn useful tips, improve your confidence
+                and make a good impression during interviews.
+            </p>
+        </section>
+
+        <!-- Tips Section -->
+        <h2 class="section-heading">
+            Important Interview Tips
+        </h2>
+
+        <div class="tips-grid">
+
+            <div class="tip-card">
+                <div class="tip-icon">📚</div>
+
+                <h3>1. Before the Interview</h3>
+
+                <ul>
+                    <li>Research the company.</li>
+                    <li>Understand the job role.</li>
+                    <li>Prepare common interview questions.</li>
+                    <li>Keep your resume ready.</li>
+                    <li>Reach the interview location on time.</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon">🤝</div>
+
+                <h3>2. During the Interview</h3>
+
+                <ul>
+                    <li>Greet the interviewer politely.</li>
+                    <li>Listen carefully to every question.</li>
+                    <li>Give clear and honest answers.</li>
+                    <li>Maintain eye contact.</li>
+                    <li>Stay calm and confident.</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon">🧍</div>
+
+                <h3>3. Body Language Tips</h3>
+
+                <ul>
+                    <li>Sit in a comfortable position.</li>
+                    <li>Maintain a natural smile.</li>
+                    <li>Avoid unnecessary movements.</li>
+                    <li>Use polite hand gestures.</li>
+                    <li>Show a positive attitude.</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <div class="tip-icon">📩</div>
+
+                <h3>4. After the Interview</h3>
+
+                <ul>
+                    <li>Thank the interviewer.</li>
+                    <li>Ask relevant questions if allowed.</li>
+                    <li>Reflect on your performance.</li>
+                    <li>Identify areas for improvement.</li>
+                    <li>Follow up politely when appropriate.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Common Mistakes -->
+        <section class="mistakes">
+
+            <h3>⚠️ Common Interview Mistakes to Avoid</h3>
+
+            <ul>
+                <li>Arriving late for the interview.</li>
+                <li>Giving unclear or very long answers.</li>
+                <li>Speaking negatively about others.</li>
+                <li>Not listening carefully to questions.</li>
+                <li>Showing a lack of preparation.</li>
+            </ul>
+
+        </section>
+
+        <!-- Preparation Tip -->
+        <div class="bottom-tip">
+
+            <div class="icon">🌟</div>
+
+            <div>
+                <h3>Remember!</h3>
+
+                <p>
+                    Confidence comes with preparation and practice.
+                    Keep learning, stay positive and always believe in yourself.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Back to Dashboard -->
+        <a href="/dashboard/" class="back-btn">
+            ← Back to Dashboard
+        </a>
+
+        <footer>
+            © 2026 InterviewPrep | Online Interview Preparation Platform
+        </footer>
+
+    </div>
+
+</body>
+</html>

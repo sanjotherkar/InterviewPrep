@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | InterviewPrep</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #F6F2FC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 550px;
+            display: flex;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(55,30,100,0.12);
+        }
+
+        /* Left Section */
+        .welcome-section {
+            width: 43%;
+            background: linear-gradient(145deg, #A66BE9, #5728AE);
+            color: white;
+            padding: 55px 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 750;
+            margin-bottom: 55px;
+        }
+
+        .welcome-section h1 {
+            font-size: 32px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .welcome-section p {
+            color: #F0E8FF;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .welcome-note {
+            margin-top: 35px;
+            padding: 17px;
+            background: rgba(255,255,255,0.13);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* Right Section */
+        .login-section {
+            width: 57%;
+            padding: 55px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-icon {
+            width: 55px;
+            height: 55px;
+            background: #F0E9FF;
+            color: #5728AE;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #382078;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #898397;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            color: #443958;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #DED6ED;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+            background: #FCFBFF;
+        }
+
+        input:focus {
+            border-color: #7041C8;
+            box-shadow: 0 0 0 3px #EEE6FF;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            border: none;
+            background: none;
+            color: #5728AE;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #5728AE;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .login-btn:hover {
+            background: #402080;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 17px rgba(87,40,174,0.2);
+        }
+
+        .error {
+            background: #FFF0F0;
+            color: #C62828;
+            padding: 11px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 25px;
+            color: #77718A;
+            font-size: 14px;
+        }
+
+        a {
+            color: #5728AE;
+            text-decoration: none;
+            font-weight: 650;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .home-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+            color: #77718A;
+        }
+
+        @media(max-width: 700px) {
+            .main-container {
+                max-width: 430px;
+                flex-direction: column;
+            }
+
+            .welcome-section {
+                width: 100%;
+                padding: 30px;
+            }
+
+            .logo {
+                margin-bottom: 22px;
+            }
+
+            .welcome-section h1 {
+                font-size: 26px;
+            }
+
+            .welcome-note {
+                margin-top: 20px;
+            }
+
+            .login-section {
+                width: 100%;
+                padding: 35px 28px;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .login-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <section class="welcome-section">
+
+            <div class="logo">InterviewPrep.</div>
+
+            <h1>Welcome Back!</h1>
+
+            <p>
+                Your journey towards better interview preparation
+                continues here. Keep learning, keep practising
+                and take one step closer to your career goals.
+            </p>
+
+            <div class="welcome-note">
+                ✨ Every practice session makes you better prepared
+                for your next opportunity.
+            </div>
+
+        </section>
+
+        <section class="login-section">
+
+            <div class="form-icon">👤</div>
+
+            <h2>Login to Your Account</h2>
+
+            <p class="subtitle">
+                Enter your details to continue.
+            </p>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Username</label>
+
+                <input type="text"
+                       name="username"
+                       placeholder="Enter your username"
+                       required>
+
+                <label>Password</label>
+
+                <div class="password-box">
+
+                    <input type="password"
+                           name="password"
+                           id="password"
+                           placeholder="Enter your password"
+                           required>
+
+                    <button type="button"
+                            class="show-password"
+                            onclick="togglePassword()">Show</button>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login to Continue →
+                </button>
+
+            </form>
+
+            <div class="register">
+                Don't have an account?
+                <a href="/register/">Create Account</a>
+            </div>
+
+            <a href="/" class="home-link">← Back to Home</a>
+
+        </section>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+
+            let password = document.getElementById("password");
+            let button = document.querySelector(".show-password");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.innerText = "Hide";
+            } else {
+                password.type = "password";
+                button.innerText = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>

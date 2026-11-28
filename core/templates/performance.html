@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Analytics | InterviewPrep</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F6F2FC;
+            color: #29213d;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: #382078;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #DCC8FF;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        /* Heading Banner */
+        .banner {
+            background: linear-gradient(120deg, #A66BE9, #5728AE);
+            color: white;
+            padding: 32px;
+            border-radius: 17px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 15px rgba(87, 40, 174, 0.15);
+        }
+
+        .banner h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .banner p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #F3EAFE;
+        }
+
+        /* Statistics Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            box-shadow: 0 4px 14px rgba(65, 35, 110, 0.08);
+            border: 1px solid #EDE5F8;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 18px rgba(65, 35, 110, 0.13);
+        }
+
+        .card-icon {
+            width: 43px;
+            height: 43px;
+            background: #F0E7FC;
+            color: #5728AE;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #766B89;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            color: #5728AE;
+            font-size: 30px;
+        }
+
+        /* History Section */
+        .section {
+            background: white;
+            padding: 27px;
+            border-radius: 15px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 14px rgba(65, 35, 110, 0.07);
+            border: 1px solid #EDE5F8;
+        }
+
+        .section-heading {
+            margin-bottom: 22px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #EEE8F6;
+        }
+
+        .section-heading h2 {
+            color: #382078;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            color: #81758F;
+            font-size: 13px;
+        }
+
+        /* Individual Result */
+        .result {
+            background: #FAF8FE;
+            border: 1px solid #EEE7F8;
+            border-left: 4px solid #7041B5;
+            border-radius: 11px;
+            padding: 19px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .result:last-child {
+            margin-bottom: 0;
+        }
+
+        .result h3 {
+            color: #5728AE;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            color: #5F566E;
+            font-size: 14px;
+        }
+
+        .result-message {
+            margin-top: 8px;
+            color: #5728AE !important;
+            font-weight: bold;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 35px 15px;
+            color: #766B89;
+            line-height: 1.8;
+        }
+
+        .empty-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        /* Buttons */
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .links a {
+            display: inline-block;
+            background: #5728AE;
+            color: white;
+            padding: 12px 21px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .links a:hover {
+            background: #382078;
+            transform: translateY(-2px);
+        }
+
+        .links .back-btn {
+            background: #EAE1F7;
+            color: #5728AE;
+        }
+
+        .links .back-btn:hover {
+            background: #DCCCF2;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #897D98;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .container {
+                margin: 22px auto;
+                padding: 0 15px;
+            }
+
+            .banner {
+                padding: 24px;
+            }
+
+            .banner h1 {
+                font-size: 24px;
+            }
+
+            .section {
+                padding: 19px;
+            }
+
+            .links {
+                flex-direction: column;
+            }
+
+            .links a {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">InterviewPrep</div>
+
+        <div class="nav-links">
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/questions/">Question Bank</a>
+            <a href="/quiz/">Online Quiz</a>
+            <a href="/logout/">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Heading Banner -->
+        <div class="banner">
+            <h1>Performance Analytics</h1>
+            <p>
+                Track your interview preparation progress,
+                review your quiz results and keep improving your skills.
+            </p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">🎤</div>
+                <h3>Total Mock Interviews</h3>
+                <h2>{{ total_mock_interviews }}</h2>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>Questions Attempted</h3>
+                <h2>{{ total_questions_attempted }}</h2>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">✍️</div>
+                <h3>Saved Answers</h3>
+                <h2>{{ saved_answers }}</h2>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Quiz Average Score</h3>
+                <h2>{{ average_score }}%</h2>
+            </div>
+
+        </div>
+
+        <!-- Quiz History -->
+        <div class="section">
+
+            <div class="section-heading">
+                <h2>Quiz Performance History</h2>
+                <p>Review your previous quiz attempts and scores.</p>
+            </div>
+
+            {% if results %}
+
+                {% for item in results %}
+
+                    <div class="result">
+
+                        <h3>Quiz Attempt {{ forloop.counter }}</h3>
+
+                        <p>
+                            <strong>Score:</strong>
+                            {{ item.score }} /
+                            {{ item.total_questions }}
+                        </p>
+
+                        <p>
+                            <strong>Percentage:</strong>
+                            {{ item.percentage }}%
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            {{ item.attempted_at|date:"d-m-Y H:i" }}
+                        </p>
+
+                        {% if item.percentage >= 80 %}
+                            <p class="result-message">
+                                Excellent! Keep it up.
+                            </p>
+
+                        {% elif item.percentage >= 60 %}
+                            <p class="result-message">
+                                Good job! Keep practicing.
+                            </p>
+
+                        {% else %}
+                            <p class="result-message">
+                                Keep learning and try again.
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <h3>No Quiz Results Yet</h3>
+                    <p>
+                        Attempt a quiz to see your performance history here.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="links">
+            <a href="/quiz/">Attempt Quiz Again</a>
+            <a href="/dashboard/" class="back-btn">← Back to Dashboard</a>
+        </div>
+
+        <div class="footer">
+            © 2026 InterviewPrep | Keep Learning, Keep Improving
+        </div>
+
+    </div>
+
+</body>
+</html>

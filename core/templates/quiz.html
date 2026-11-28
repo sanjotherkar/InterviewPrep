@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Interview Quiz | InterviewPrep</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F6F2FC;
+            color: #302747;
+        }
+
+        /* Navigation */
+        nav {
+            background: #382078;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: white;
+            font-size: 23px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #D9C2FF;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+
+        /* Heading */
+        .heading {
+            background: linear-gradient(120deg, #A66BE9, #5728AE);
+            color: white;
+            padding: 32px;
+            border-radius: 15px;
+            margin-bottom: 28px;
+        }
+
+        .heading h1 {
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #F1EAFF;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Category Selection */
+        .category-box {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            text-align: center;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 14px rgba(56,32,120,0.07);
+        }
+
+        .category-box label {
+            display: block;
+            color: #382078;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        select {
+            width: 100%;
+            max-width: 420px;
+            padding: 13px;
+            border: 1px solid #DED6ED;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+            color: #302747;
+        }
+
+        select:focus {
+            border-color: #A66BE9;
+        }
+
+        button {
+            background: #5728AE;
+            color: white;
+            border: none;
+            padding: 12px 23px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #382078;
+        }
+
+        /* Quiz Section */
+        .quiz-heading {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(56,32,120,0.05);
+        }
+
+        .quiz-heading h2 {
+            color: #5728AE;
+            margin-bottom: 9px;
+            font-size: 22px;
+        }
+
+        .quiz-heading p {
+            color: #766B85;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Timer */
+        .timer-box {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+            position: sticky;
+            top: 10px;
+            z-index: 10;
+            border: 1px solid #EEE7F8;
+            box-shadow: 0 4px 12px rgba(56,32,120,0.08);
+        }
+
+        .timer-box h3 {
+            color: #5728AE;
+            margin-bottom: 7px;
+            font-size: 15px;
+        }
+
+        #timer {
+            font-size: 28px;
+            font-weight: bold;
+            color: #382078;
+        }
+
+        #timer.warning {
+            color: #D63031;
+        }
+
+        /* Questions */
+        .question {
+            background: white;
+            padding: 23px;
+            margin: 18px 0;
+            border-radius: 12px;
+            border: 1px solid #EEE7F8;
+            border-left: 4px solid #A66BE9;
+            box-shadow: 0 4px 12px rgba(56,32,120,0.05);
+        }
+
+        .question h3 {
+            color: #382078;
+            margin-bottom: 17px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .option {
+            display: block;
+            padding: 11px 12px;
+            margin: 8px 0;
+            border-radius: 7px;
+            cursor: pointer;
+            color: #514464;
+            font-size: 14px;
+            line-height: 1.5;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            background: #F6F2FC;
+        }
+
+        .option input {
+            margin-right: 9px;
+            accent-color: #5728AE;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 15px;
+            margin-top: 20px;
+        }
+
+        /* Error */
+        .error {
+            color: #C0394B;
+            background: #FFF0F2;
+            padding: 13px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        /* Result */
+        .result {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px auto;
+            box-shadow: 0 4px 18px rgba(56,32,120,0.08);
+        }
+
+        .result-icon {
+            font-size: 55px;
+            margin-bottom: 18px;
+        }
+
+        .result h2 {
+            color: #5728AE;
+            font-size: 27px;
+            margin-bottom: 17px;
+        }
+
+        .result p {
+            color: #655D70;
+            line-height: 1.7;
+            margin: 12px 0;
+        }
+
+        .score {
+            background: #F6F2FC;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 350px;
+        }
+
+        .score h3 {
+            color: #382078;
+            margin: 10px 0;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 11px 22px;
+            background: #5728AE;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #382078;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 18px;
+            color: #5728AE;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: #382078;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #766B85;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            .heading {
+                padding: 25px;
+            }
+
+            .heading h1 {
+                font-size: 24px;
+            }
+
+            .category-box {
+                padding: 20px;
+            }
+
+            .question {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>InterviewPrep</h2>
+    <a href="/dashboard/">Dashboard</a>
+</nav>
+
+<div class="container">
+
+    <section class="heading">
+        <h1>Online Interview Quiz 📝</h1>
+        <p>
+            Test your knowledge and improve your interview preparation.
+            Select a category, answer the questions and check your performance.
+        </p>
+    </section>
+
+    {% if not completed %}
+
+        <form method="get" class="category-box">
+
+            <label><strong>Select Quiz Category</strong></label>
+
+            <select name="category" required>
+                <option value="">Choose Category</option>
+
+                {% for category in categories %}
+                <option value="{{ category.value }}"
+                    {% if selected_category == category.value %}selected{% endif %}>
+                    {{ category.label }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <br>
+
+            <button type="submit">Start Quiz →</button>
+
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if questions %}
+
+            <div class="quiz-heading">
+                <h2>{{ selected_category }} Quiz</h2>
+                <p>Answer all 10 questions within 10 minutes.</p>
+            </div>
+
+            <div class="timer-box">
+                <h3>⏱ Time Remaining</h3>
+                <div id="timer">10:00</div>
+            </div>
+
+            <form method="post" id="quizForm">
+
+                {% csrf_token %}
+
+                <input type="hidden" name="category"
+                       value="{{ selected_category }}">
+
+                {% for question in questions %}
+
+                    <div class="question">
+
+                        <h3>
+                            {{ forloop.counter }}. {{ question.question }}
+                        </h3>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="question_{{ question.id }}"
+                                   value="A" required>
+                            A. {{ question.option_a }}
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="question_{{ question.id }}"
+                                   value="B">
+                            B. {{ question.option_b }}
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="question_{{ question.id }}"
+                                   value="C">
+                            C. {{ question.option_c }}
+                        </label>
+
+                        <label class="option">
+                            <input type="radio"
+                                   name="question_{{ question.id }}"
+                                   value="D">
+                            D. {{ question.option_d }}
+                        </label>
+
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit" class="submit-btn">
+                    Submit Quiz ✓
+                </button>
+
+            </form>
+
+            <script>
+                let totalTime = 10 * 60;
+
+                const timerDisplay = document.getElementById("timer");
+                const quizForm = document.getElementById("quizForm");
+
+                const countdown = setInterval(function() {
+
+                    let minutes = Math.floor(totalTime / 60);
+                    let seconds = totalTime % 60;
+
+                    timerDisplay.textContent =
+                        String(minutes).padStart(2, '0') + ":" +
+                        String(seconds).padStart(2, '0');
+
+                    if (totalTime <= 60) {
+                        timerDisplay.classList.add("warning");
+                    }
+
+                    if (totalTime <= 0) {
+                        clearInterval(countdown);
+
+                        alert("Time is over! Your quiz is being submitted.");
+
+                        quizForm.submit();
+                        return;
+                    }
+
+                    totalTime--;
+
+                }, 1000);
+            </script>
+
+        {% endif %}
+
+    {% else %}
+
+        <div class="result">
+
+            <div class="result-icon">🎉</div>
+
+            <h2>Quiz Completed!</h2>
+
+            <p>Category: {{ selected_category }}</p>
+
+            <div class="score">
+                <h3>Your Score: {{ saved_score }} / 10</h3>
+                <h3>Percentage: {{ saved_percentage }}%</h3>
+            </div>
+
+            <p>Your result has been saved successfully!</p>
+
+            <a href="{% url 'quiz' %}" class="back-btn">
+                ← Back to Select Category
+            </a>
+
+        </div>
+
+    {% endif %}
+
+    <div style="text-align:center;">
+        <a href="/dashboard/" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 InterviewPrep | Online Interview Preparation Website
+</footer>
+
+</body>
+</html>

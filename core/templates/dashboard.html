@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | InterviewPrep</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f2fc;
+            color: #30234d;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 225px;
+            background: #382078;
+            color: white;
+            padding: 28px 17px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .brand-icon {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .brand h2 {
+            font-size: 23px;
+            letter-spacing: 0.3px;
+        }
+
+        .side-links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .side-links a {
+            color: #eee8ff;
+            text-decoration: none;
+            padding: 14px 13px;
+            border-radius: 10px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            transition: 0.2s;
+        }
+
+        .side-links a:hover,
+        .side-links a.active {
+            background: #8051d5;
+            color: white;
+        }
+
+        .side-links span {
+            font-size: 20px;
+        }
+
+        .sidebar-note {
+            margin-top: auto;
+            background: rgba(255,255,255,0.13);
+            border-radius: 12px;
+            padding: 20px 13px;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .sidebar-note .trophy {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-note p {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 22px 25px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        .profile-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #dfd0fa;
+            color: #5c329e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            min-height: 190px;
+            background: linear-gradient(110deg, #a66be9, #5728ae);
+            border-radius: 17px;
+            padding: 35px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 7px 18px rgba(91, 45, 160, 0.16);
+        }
+
+        .welcome-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-text h1 {
+            font-size: 29px;
+            margin-bottom: 13px;
+        }
+
+        .welcome-text p {
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .banner-art {
+            font-size: 75px;
+            padding-right: 25px;
+            opacity: 0.95;
+        }
+
+        .banner-message {
+            position: absolute;
+            right: 35px;
+            bottom: 22px;
+            font-size: 19px;
+            font-style: italic;
+            opacity: 0.85;
+        }
+
+        /* Quick Access */
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 23px 0 28px;
+        }
+
+        .quick-card {
+            background: white;
+            padding: 17px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            color: #30234d;
+            box-shadow: 0 4px 13px rgba(65, 42, 100, 0.07);
+            transition: 0.2s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .quick-icon {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+        }
+
+        .quick-card h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .quick-card p {
+            font-size: 13px;
+            color: #716581;
+        }
+
+        .purple { background: #eee0ff; }
+        .blue { background: #e0ebff; }
+        .green { background: #ddf5e7; }
+        .orange { background: #fff0d9; }
+
+        /* Module Section */
+        .section-title {
+            font-size: 23px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: "";
+            width: 7px;
+            height: 29px;
+            background: #783bd1;
+            border-radius: 5px;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .module-card {
+            min-height: 140px;
+            background: white;
+            border: 1px solid #eee7f8;
+            border-radius: 14px;
+            padding: 19px 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            text-decoration: none;
+            color: #30234d;
+            position: relative;
+            transition: 0.2s;
+            box-shadow: 0 4px 13px rgba(65, 42, 100, 0.06);
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(65, 42, 100, 0.12);
+            border-color: #cdb6ee;
+        }
+
+        .module-icon {
+            width: 65px;
+            height: 65px;
+            min-width: 65px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .module-info h3 {
+            font-size: 15px;
+            line-height: 1.4;
+            margin: 5px 0 7px;
+        }
+
+        .module-info p {
+            font-size: 13px;
+            color: #716581;
+            line-height: 1.5;
+        }
+
+        .arrow {
+            position: absolute;
+            right: 13px;
+            bottom: 12px;
+            background: #eee1ff;
+            color: #702ac5;
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        /* Preparation Tip */
+        .tip-box {
+            margin-top: 22px;
+            padding: 17px 20px;
+            background: #eee3ff;
+            border: 1px solid #d9c2ff;
+            border-left: 5px solid #873be0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tip-icon {
+            font-size: 30px;
+        }
+
+        .tip-box h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .tip-box p {
+            font-size: 14px;
+            color: #594878;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            color: #82758f;
+            font-size: 13px;
+            padding: 22px 10px 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .module-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .quick-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .brand-icon {
+                display: none;
+            }
+
+            .side-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 7px;
+            }
+
+            .side-links a {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            .sidebar-note {
+                display: none;
+            }
+
+            .main-content {
+                padding: 17px 14px;
+            }
+
+            .welcome-banner {
+                padding: 25px 20px;
+                min-height: 165px;
+            }
+
+            .welcome-text h1 {
+                font-size: 23px;
+            }
+
+            .welcome-text p {
+                font-size: 14px;
+            }
+
+            .banner-art,
+            .banner-message {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .module-grid,
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .module-card {
+                min-height: 125px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🎓</div>
+            <h2>InterviewPrep</h2>
+        </div>
+
+        <nav class="side-links">
+            <a href="/" class="active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="/performance/">
+                <span>▥</span> Performance
+            </a>
+
+            <a href="/profile/">
+                <span>👤</span> My Profile
+            </a>
+
+            <a href="/logout/">
+                <span>⇥</span> Logout
+            </a>
+        </nav>
+
+        <div class="sidebar-note">
+            <div class="trophy">🏆</div>
+            <p>Dream Big...</p>
+            <p>Prepare Well...</p>
+            <p>Achieve More...</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <div class="topbar" id="profile">
+            <span>Hello, {{ request.user.username }}</span>
+            <div class="profile-circle">👤</div>
+        </div>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+
+            <div class="welcome-text">
+                <h1>Welcome, {{ request.user.username }}!</h1>
+                <p>Your Interview Preparation Journey Starts Here...</p>
+            </div>
+
+            <div class="banner-art">👩‍💻</div>
+
+            <div class="banner-message">
+                Be Confident<br>Be Ready
+            </div>
+
+        </section>
+
+        <!-- Quick Access -->
+        <div class="quick-grid">
+
+            <a href="/questions/" class="quick-card">
+                <div class="quick-icon purple">❓</div>
+                <div>
+                    <h3>Questions</h3>
+                    <p>Explore</p>
+                </div>
+            </a>
+
+            <a href="/mock-interview/" class="quick-card">
+                <div class="quick-icon blue">🎙️</div>
+                <div>
+                    <h3>Mock Interviews</h3>
+                    <p>Practice</p>
+                </div>
+            </a>
+
+            <a href="/quiz/" class="quick-card">
+                <div class="quick-icon green">✔️</div>
+                <div>
+                    <h3>Quizzes</h3>
+                    <p>Attempt</p>
+                </div>
+            </a>
+
+            <a href="/performance/" class="quick-card">
+                <div class="quick-icon orange">📊</div>
+                <div>
+                    <h3>Your Progress</h3>
+                    <p>Track</p>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- Modules -->
+        <h2 class="section-title">Explore Your Modules</h2>
+
+        <div class="module-grid">
+
+            <a href="/questions/" class="module-card">
+                <div class="module-icon purple">📖</div>
+                <div class="module-info">
+                    <h3>Interview Question Bank</h3>
+                    <p>Explore important interview questions.</p>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="/mock-interview/" class="module-card">
+                <div class="module-icon blue">🎙️</div>
+                <div class="module-info">
+                    <h3>Timed Mock Interview</h3>
+                    <p>Practice with a time limit.</p>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="/quiz/" class="module-card">
+                <div class="module-icon green">📝</div>
+                <div class="module-info">
+                    <h3>Online Quiz</h3>
+                    <p>Test your knowledge.</p>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="/performance/" class="module-card">
+                <div class="module-icon orange">📊</div>
+                <div class="module-info">
+                    <h3>Performance Analytics</h3>
+                    <p>Track your progress and view results.</p>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="/interview-tips/" class="module-card">
+                <div class="module-icon orange">💡</div>
+                <div class="module-info">
+                    <h3>Interview Tips & Guidelines</h3>
+                    <p>Learn useful interview tips.</p>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="/resume-preparation/" class="module-card">
+                <div class="module-icon blue">📄</div>
+                <div class="module-info">
+                    <h3>Resume Preparation</h3>
+                    <p>Create a professional resume.</p>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="/communication-skills/" class="module-card">
+                <div class="module-icon purple">👥</div>
+                <div class="module-info">
+                    <h3>Communication Skills</h3>
+                    <p>Improve your speaking skills.</p>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="/career-guidance/" class="module-card">
+                <div class="module-icon" style="background:#ffe2ed;">🚀</div>
+                <div class="module-info">
+                    <h3>Career Guidance</h3>
+                    <p>Explore career opportunities.</p>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+        </div>
+
+        <!-- Preparation Tip -->
+        <div class="tip-box">
+            <div class="tip-icon">📢</div>
+            <div>
+                <h3>Preparation Tip:</h3>
+                <p>
+                    Practice regularly, improve your communication
+                    skills and stay confident!
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            © 2026 InterviewPrep | Online Interview Preparation Platform
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

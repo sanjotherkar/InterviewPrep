@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewPrep | Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #F6F2FC;
+            color: #29213D;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: white;
+            box-shadow: 0 3px 15px rgba(40,20,80,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 750;
+            color: #5728AE;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #51476A;
+            margin-left: 28px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #7041C8;
+        }
+
+        .nav-btn {
+            background: #5728AE;
+            color: white !important;
+            padding: 11px 23px;
+            border-radius: 9px;
+        }
+
+        .nav-btn:hover {
+            background: #402080;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 85px 8%;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            background: linear-gradient(120deg, #A66BE9, #5728AE);
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 9px 16px;
+            background: rgba(255,255,255,0.17);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            line-height: 1.22;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #F3EBFF;
+            margin-bottom: 28px;
+            max-width: 580px;
+        }
+
+        .hero-buttons a {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 650;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .start-btn {
+            background: white;
+            color: #5728AE;
+        }
+
+        .start-btn:hover {
+            background: #F0E7FF;
+            transform: translateY(-3px);
+        }
+
+        .login-btn {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .login-btn:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            width: 330px;
+            min-width: 280px;
+            padding: 28px;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 22px;
+            box-shadow: 0 15px 35px rgba(35,15,80,0.12);
+        }
+
+        .visual-icon {
+            font-size: 43px;
+            margin-bottom: 18px;
+        }
+
+        .hero-visual h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .hero-visual p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .visual-item {
+            background: rgba(255,255,255,0.15);
+            padding: 12px;
+            border-radius: 9px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* Features */
+        .features {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: #382078;
+            margin-bottom: 12px;
+        }
+
+        .section-text {
+            color: #77718A;
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px 20px;
+            border-radius: 15px;
+            border: 1px solid #EAE2F7;
+            box-shadow: 0 5px 18px rgba(70,45,120,0.06);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(87,40,174,0.13);
+        }
+
+        .card-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F0E9FF;
+            border-radius: 14px;
+            font-size: 27px;
+            margin: 0 auto 18px;
+        }
+
+        .card h3 {
+            color: #382078;
+            font-size: 17px;
+            margin-bottom: 11px;
+        }
+
+        .card p {
+            color: #77718A;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* About */
+        .about {
+            padding: 65px 8%;
+            text-align: center;
+            background: #EEE8FA;
+        }
+
+        .about-content {
+            max-width: 780px;
+            margin: auto;
+        }
+
+        .about p {
+            color: #625879;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-top: 17px;
+        }
+
+        /* Bottom CTA */
+        .cta {
+            padding: 55px 8%;
+            text-align: center;
+            background: white;
+        }
+
+        .cta h2 {
+            color: #382078;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #77718A;
+            margin-bottom: 23px;
+            line-height: 1.7;
+        }
+
+        .cta a {
+            display: inline-block;
+            text-decoration: none;
+            background: #5728AE;
+            color: white;
+            padding: 13px 26px;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .cta a:hover {
+            background: #402080;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: #382078;
+            color: #E8DFFA;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media(max-width: 950px) {
+            .hero {
+                padding: 70px 6%;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-visual {
+                width: 280px;
+                min-width: 250px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            nav {
+                padding: 17px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav a {
+                margin-left: 12px;
+                font-size: 13px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .hero {
+                padding: 60px 7%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero-visual {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">InterviewPrep.</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/login/">Login</a>
+            <a href="/register/" class="nav-btn">Register</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tag">✦ Your Interview Journey Starts Here</span>
+
+            <h1>Get Ready for Your Next Interview</h1>
+
+            <p>
+                Preparing for your first job interview?
+                InterviewPrep helps you practice common interview questions,
+                improve your technical knowledge and build confidence
+                through mock interviews and online quizzes.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/register/" class="start-btn">Get Started →</a>
+                <a href="/login/" class="login-btn">Login</a>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="visual-icon">🎯</div>
+
+            <h3>Your Preparation Starts Here</h3>
+
+            <p>
+                Learn at your own pace and prepare step by step
+                for your upcoming interviews.
+            </p>
+
+            <div class="visual-item">📚 Interview Questions</div>
+            <div class="visual-item">⏱️ Timed Mock Practice</div>
+            <div class="visual-item">📊 Track Your Progress</div>
+
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <h2 class="section-title">Everything You Need to Prepare</h2>
+
+        <p class="section-text">
+            Simple tools to help you learn, practice and improve.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>Question Bank</h3>
+                <p>
+                    Explore interview questions from HR, Python,
+                    HTML, CSS and DBMS.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⏱️</div>
+                <h3>Mock Interview</h3>
+                <p>
+                    Practice answering interview questions
+                    within a given time limit.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">✍️</div>
+                <h3>Online Quiz</h3>
+                <p>
+                    Test your technical knowledge and
+                    check your quiz results.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Performance Analytics</h3>
+                <p>
+                    Review your quiz scores and monitor
+                    your preparation progress.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="about">
+
+        <div class="about-content">
+
+            <h2 class="section-title">About InterviewPrep</h2>
+
+            <p>
+                InterviewPrep is an online interview preparation
+                website designed especially for students and freshers.
+                It brings together useful interview questions,
+                mock interview practice, online quizzes and
+                performance tracking. The platform aims to make
+                interview preparation easier and help students
+                approach job opportunities with greater confidence.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="cta">
+
+        <h2>Start Preparing for Your Future</h2>
+
+        <p>
+            Take the first step towards becoming more confident
+            and interview-ready.
+        </p>
+
+        <a href="/register/">Create Your Account →</a>
+
+    </section>
+
+    <footer>
+        © 2026 InterviewPrep | Online Interview Preparation Website
+    </footer>
+
+</body>
+</html>

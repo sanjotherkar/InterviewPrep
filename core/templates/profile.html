@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | InterviewPrep</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f2fc;
+            color: #30234d;
+        }
+
+        .navbar {
+            background: #382078;
+            color: white;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 22px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .heading {
+            margin-bottom: 22px;
+        }
+
+        .heading h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #786c89;
+            font-size: 14px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 18px rgba(65, 42, 100, 0.08);
+        }
+
+        .profile-header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee7f8;
+            margin-bottom: 25px;
+        }
+
+        .profile-icon {
+            width: 85px;
+            height: 85px;
+            background: #eee0ff;
+            color: #5728ae;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            margin: auto auto 12px;
+        }
+
+        .profile-header h2 {
+            font-size: 21px;
+            margin-bottom: 5px;
+        }
+
+        .profile-header p {
+            color: #82758f;
+            font-size: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 5px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ded4ed;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            color: #30234d;
+            background: #fff;
+        }
+
+        .form-group input:focus {
+            border-color: #8051d5;
+            box-shadow: 0 0 0 3px #eee5ff;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .error {
+            background: #ffe9e9;
+            color: #b42318;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 27px;
+            flex-wrap: wrap;
+        }
+
+        button, .back-btn {
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .save-btn {
+            background: #5728ae;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #382078;
+        }
+
+        .back-btn {
+            background: #eee5fa;
+            color: #5728ae;
+        }
+
+        .back-btn:hover {
+            background: #dfcff7;
+        }
+
+        footer {
+            text-align: center;
+            color: #82758f;
+            font-size: 13px;
+            padding: 25px 10px;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .profile-card {
+                padding: 20px;
+            }
+
+            .navbar {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>🎓 InterviewPrep</h2>
+
+        <div>
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/logout/">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>My Profile</h1>
+            <p>View and update your personal information.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-header">
+                <div class="profile-icon">👤</div>
+
+                <h2>
+                    {% if request.user.first_name %}
+                        {{ request.user.first_name }} {{ request.user.last_name }}
+                    {% else %}
+                        {{ request.user.username }}
+                    {% endif %}
+                </h2>
+
+                <p>InterviewPrep User</p>
+            </div>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            {% if success %}
+    <div style="background:#e2f7e9; color:#18743b; padding:12px;
+                border-radius:8px; margin-bottom:18px;">
+        {{ success }}
+    </div>
+{% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text"
+                               value="{{ request.user.username }}"
+                               readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email"
+                               name="email"
+                               value="{{ request.user.email }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text"
+                               name="first_name"
+                               value="{{ request.user.first_name }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text"
+                               name="last_name"
+                               value="{{ request.user.last_name }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel"
+                               name="phone_number"
+                               value="{{ user_profile.phone_number }}"
+                               maxlength="15"
+                               placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label>College Name</label>
+                        <input type="text"
+                               name="college_name"
+                               value="{{ user_profile.college_name }}"
+                               placeholder="Enter college name">
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="save-btn">
+                        Save Changes
+                    </button>
+
+                    <a href="/dashboard/" class="back-btn">
+                        Back to Dashboard
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 InterviewPrep | Online Interview Preparation Platform
+    </footer>
+
+</body>
+</html>
